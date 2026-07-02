@@ -1,0 +1,6 @@
+# Shell scripts run on busybox ash — CRLF line endings break them.
+# Force LF on checkout regardless of core.autocrlf (Windows clones included).
+*.sh    text eol=lf
+*.init  text eol=lf
+*.example text eol=lf
+* text=auto
