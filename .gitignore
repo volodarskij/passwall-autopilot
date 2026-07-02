@@ -1,0 +1,3 @@
+# the filled-in config holds subscription URLs and the Telegram token
+vless_autopilot.conf
+*.log

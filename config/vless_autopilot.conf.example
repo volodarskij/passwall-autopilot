@@ -1,0 +1,39 @@
+# /root/vless_autopilot.conf — the ONLY file with your secrets and site-specific
+# settings. Copy to /root/vless_autopilot.conf on the router, fill in, chmod 600.
+# NEVER commit the filled-in copy to git.
+
+# --- Subscriptions ---
+# One entry per line, format:  PREFIX|URL
+#   PREFIX — short latin tag (letters/digits), becomes the node-name prefix
+#   URL    — your subscription link (Remnawave / Marzban / any panel that returns
+#            vless:// Reality links, plain or base64)
+# Add as many lines as you have subscriptions.
+SUBS="
+S1|https://sub.example.com/xxxxxxxxxxxxxxxx
+"
+
+# Device id sent as the x-hwid header. Some panels (Remnawave) count devices per
+# subscription — pick one id and NEVER change it, or you will burn device slots.
+HWID="openwrt-router-0001"
+
+# A subscription that yields fewer parsed nodes than this is treated as failed
+# (its previous nodes are kept instead).
+MIN_NODES_PER_SUB=3
+# If the whole staged pool is smaller than this, the swap is aborted entirely.
+MIN_TOTAL_NODES=5
+
+# --- Passwall2 uci section names (created by setup.sh, change only if you know why) ---
+ANCHOR_NODE='pw_anchor'     # single-node slot: manual switch + last-resort pin
+SHUNT='myshunt'             # _shunt node that routes everything to the balancer
+BAL='bal_foreign'           # the _balancing (xray leastLoad) node
+N_MEMBERS=8                 # how many pool nodes the balancer keeps as members
+
+# --- Telegram alerts + control bot (optional) ---
+# Leave both empty to disable all Telegram functionality.
+# TG_TOKEN: create a bot via @BotFather. TG_CHAT: your numeric id (@userinfobot).
+TG_TOKEN=''
+TG_CHAT=''
+
+# Node-name substrings excluded from automatic selection. Domestic / near exits
+# defeat the geo-bypass purpose. Space-separated, matched as substrings.
+EXCLUDE_COUNTRIES='Russia Kazakhstan Belarus'

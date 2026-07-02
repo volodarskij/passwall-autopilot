@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# procd service for the Telegram control bot.
+# Install: cp vless_tg_bot.init /etc/init.d/vless_tg_bot
+#          chmod +x /etc/init.d/vless_tg_bot
+#          /etc/init.d/vless_tg_bot enable && /etc/init.d/vless_tg_bot start
+
+START=99
+USE_PROCD=1
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /bin/sh /root/tg_bot.sh
+    procd_set_param respawn 3600 15 0
+    procd_set_param stdout 0
+    procd_set_param stderr 0
+    procd_close_instance
+}

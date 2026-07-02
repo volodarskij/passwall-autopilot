@@ -1,0 +1,16 @@
+# Autopilot cron jobs — mirror of what setup.sh appends to /etc/crontabs/root.
+# After editing on the router: /etc/init.d/cron restart
+#
+# flock -n guards the frequent job: a slow run (e.g. one waiting on the network)
+# must not let the next tick stack a second copy on top of it.
+
+# Health monitor: tests the balancer path (:1070) every 3 min.
+*/3 * * * * flock -n /tmp/lock.vless_mon /root/vless_monitor.sh >> /tmp/log/vless_monitor.log 2>&1
+
+# Every 30 min: refresh the node pool from the subscriptions (providers rotate
+# keys/IPs sub-daily). Refresh triggers the balancer sync itself.
+5,35 * * * * /root/vless_sub_refresh.sh >> /tmp/log/vless_sub_refresh.log 2>&1
+
+# Hourly: standalone balancer member sync — a no-op safety net when nothing
+# changed (and it un-pins a fallback-pinned default_node).
+20 * * * * /root/vless_balancer_sync.sh >> /tmp/log/vless_balancer.log 2>&1
